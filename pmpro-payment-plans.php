@@ -288,7 +288,10 @@ function pmpropp_pair_plan_fields( $request ) {
 			}			
 
 			$plan_id = isset( $pmpropp_plan_id[ $i ] ) ? sanitize_text_field( wp_unslash( $pmpropp_plan_id[ $i ] ) ) : '';
-			if ( 0 !== strpos( $plan_id, $plan_id_prefix ) || ! ctype_digit( substr( $plan_id, strlen( $plan_id_prefix ) ) ) || in_array( $plan_id, $used_plan_ids, true ) ) {
+			if ( ! isset( $request['pmpropp_plan_id'] ) ) {
+				// The form didn't send plan IDs (e.g. it was loaded before this update), so number plans by position as before.
+				$plan_id = $plan_id_prefix . $i;
+			} elseif ( 0 !== strpos( $plan_id, $plan_id_prefix ) || ! ctype_digit( substr( $plan_id, strlen( $plan_id_prefix ) ) ) || in_array( $plan_id, $used_plan_ids, true ) ) {
 				$plan_id = $plan_id_prefix . $next_plan_index;
 				$next_plan_index++;
 			}
