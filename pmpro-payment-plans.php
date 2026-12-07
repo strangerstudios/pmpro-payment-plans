@@ -250,7 +250,7 @@ function pmpropp_pair_plan_fields( $request ) {
 		$size = count( $pmpropp_plan_name );
 
 		// Keep each saved plan's ID so links to a plan still work after plans are reordered or deleted.
-		// New plans get the next unused number, including numbers used by deleted plans.
+		// New plans get a number above every ID posted or currently saved for this level.
 		$pmpropp_plan_id = isset( $request['pmpropp_plan_id'] ) ? (array) $request['pmpropp_plan_id'] : array();
 		$plan_id_prefix  = 'L-' . intval( $request['saveid'] ) . '-P-';
 		$saved_plans     = get_pmpro_membership_level_meta( intval( $request['saveid'] ), 'payment_plan', true );
