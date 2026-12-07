@@ -3,7 +3,7 @@ Contributors: strangerstudios
 Tags: paid memberships pro, pmpro, payment plan, payments
 Requires at least: 5.4
 Tested up to: 7.1
-Stable tag: 0.6.3
+Stable tag: 0.6.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -36,6 +36,14 @@ Users can select a payment plan during the checkout process.
 View full documentation at: https://www.paidmembershipspro.com/add-ons/pmpro-payment-plans/
 
 == Changelog ==
+= 0.6.4 - 2026-12-07 =
+* BUG FIX: Fixed the payment plan name and pricing no longer showing on the Membership Account and Billing pages after a renewal. #95 (@dparker1005)
+* BUG FIX: Fixed a payment plan's Display Order being overwritten when its settings panel was opened. #96 (@dparker1005)
+* BUG FIX: Fixed payment plan IDs changing when plans were reordered or deleted, which could make links and saved data point to the wrong plan. #97 (@dparker1005)
+* BUG FIX: Fixed the warning about combining recurring billing with an expiration not showing in payment plan settings. #98 (@dparker1005)
+* BUG FIX: Fixed members being able to check out at the level's price when the level pricing option is hidden and a payment plan should be required. #99 (@dparker1005)
+* BUG FIX: Payment plan data saved on subscriptions is now removed when the Add On is uninstalled. #100 (@dparker1005)
+
 = 0.6.3 - 2026-11-19 =
 * SECURITY: The level confirmation message is no longer included in the payment plan data that is printed on the checkout page for the plan selector script. #94 (@dparker1005)
 * BUG FIX: Fixed the level description losing its formatting at checkout when a payment plan is chosen. #93 (@kimcoleman)
